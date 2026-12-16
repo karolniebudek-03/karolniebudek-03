@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">
+  <defs>
+    <!-- seamless water tiles: stitched turbulence, stretched along the flow -->
+    <filter id="fA" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.0042 0.032" numOctaves="3" seed="7" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.38  0 0 0 0 0.54  0 0 0 0 0.72  4.6 0 0 0 -1.95" result="body"/>
+      <feSpecularLighting in="n" surfaceScale="5" specularConstant="1.1" specularExponent="26" lighting-color="#ffffff" result="spec"><feDistantLight azimuth="200" elevation="38"/></feSpecularLighting>
+      <feComposite in="spec" in2="spec" operator="arithmetic" k1="0" k2="0.9" k3="0" k4="0" result="spec2"/>
+      <feComposite in="spec2" in2="body" operator="in" result="glint"/>
+      <feMerge><feMergeNode in="body"/><feMergeNode in="glint"/></feMerge>
+    </filter>
+    <filter id="fB" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.009 0.07" numOctaves="2" seed="21" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.92  0 0 0 0 0.95  0 0 0 0 1  5.6 0 0 0 -2.6"/>
+    </filter>
+    <pattern id="pA" patternUnits="userSpaceOnUse" x="0" y="0" width="600" height="320">
+      <rect width="600" height="320" filter="url(#fA)"/>
+      <animateTransform attributeName="patternTransform" type="translate" from="0 0" to="600 0" dur="22s" repeatCount="indefinite"/>
+    </pattern>
+    <pattern id="pB" patternUnits="userSpaceOnUse" x="0" y="0" width="400" height="320">
+      <rect width="400" height="320" filter="url(#fB)"/>
+      <animateTransform attributeName="patternTransform" type="translate" from="0 0" to="400 0" dur="9s" repeatCount="indefinite"/>
+    </pattern>
+    <linearGradient id="vg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.12" stop-color="#000"/><stop offset="0.36" stop-color="#fff"/><stop offset="0.7" stop-color="#fff"/><stop offset="0.9" stop-color="#000"/>
+    </linearGradient>
+    <mask id="band" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="320"><rect width="1200" height="320" fill="url(#vg)"/></mask>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 0.3  0 0 0 0 0.25  0 0 0 0 0.2  0 0 0 0.55 0"/>
+    </filter>
+    <linearGradient id="hg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0"><stop offset="0.3" stop-color="#9a9a9a"/><stop offset="0.62" stop-color="#fff"/></linearGradient><mask id="hx" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="320"><rect width="1200" height="320" fill="url(#hg)"/></mask><filter id="lift" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="2" dy="8" stdDeviation="9" flood-color="#1C110A" flood-opacity="0.22"/></filter><clipPath id="clip"><rect width="1200" height="320"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="1200" height="320" fill="#F1ECE6"/>
+
+    <!-- the water: two layers moving at different speeds -->
+    <g mask="url(#hx)"><g mask="url(#band)">
+      <rect width="1200" height="320" fill="#E8EFF6" opacity="0.8"/>
+      <rect width="1200" height="320" fill="url(#pA)" opacity="0.78"/>
+      <rect width="1200" height="320" fill="url(#pB)" opacity="0.9"/>
+    </g></g>
+    <rect width="1200" height="320" filter="url(#grain)" opacity="0.14" style="mix-blend-mode:multiply"/>
+
+    <line x1="80" y1="48" x2="1120" y2="48" stroke="#1C110A" stroke-width="1" stroke-dasharray="1040" stroke-dashoffset="1040">
+      <animate attributeName="stroke-dashoffset" from="1040" to="0" begin="0.2s" dur="1.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.16 1 0.3 1"/>
+    </line>
+    <line x1="80" y1="272" x2="1120" y2="272" stroke="#C6C0B9" stroke-width="1" stroke-dasharray="1040" stroke-dashoffset="1040">
+      <animate attributeName="stroke-dashoffset" from="1040" to="0" begin="0.5s" dur="1.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.16 1 0.3 1"/>
+    </line>
+
+    <g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="0.5s" dur="1.4s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" from="0 14" to="0 0" begin="0.5s" dur="1.4s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.16 1 0.3 1"/>
+      <text x="80" y="150" font-family="Georgia, 'Times New Roman', serif" font-size="76" fill="#1C110A" letter-spacing="-1.5">Karol Niebudek</text>
+    </g>
+    <text x="82" y="196" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#1C110A" stroke="#EEF3F8" stroke-width="4" stroke-opacity="0.8" paint-order="stroke" stroke-linejoin="round" opacity="0">Environmental &amp; MEP/HVAC engineer
+      <animate attributeName="opacity" from="0" to="1" begin="1.2s" dur="1.2s" fill="freeze"/>
+    </text>
+    <text x="82" y="246" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#2B231E" stroke="#EEF3F8" stroke-width="4" stroke-opacity="0.8" paint-order="stroke" stroke-linejoin="round" opacity="0">Designing
+      <animate attributeName="opacity" from="0" to="1" begin="1.8s" dur="1s" fill="freeze"/>
+    </text>
+    <g font-family="Georgia, 'Times New Roman', serif" font-size="27" font-style="italic" fill="#183552" stroke="#EEF3F8" stroke-width="4" stroke-opacity="0.8" paint-order="stroke" stroke-linejoin="round">
+      <text x="188" y="247" opacity="0">low-temperature heating
+        <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.06;0.22;0.28;1" dur="12s" begin="2.2s" repeatCount="indefinite"/>
+      </text>
+      <text x="188" y="247" opacity="0">ventilation and HVAC
+        <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.06;0.22;0.28;1" dur="12s" begin="5.2s" repeatCount="indefinite"/>
+      </text>
+      <text x="188" y="247" opacity="0">water and plumbing systems
+        <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.06;0.22;0.28;1" dur="12s" begin="8.2s" repeatCount="indefinite"/>
+      </text>
+      <text x="188" y="247" opacity="0">the calculations behind them
+        <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.06;0.22;0.28;1" dur="12s" begin="11.2s" repeatCount="indefinite"/>
+      </text>
+    </g>
+
+    <!-- logo: last, opaque, in front of the water -->
+    <svg x="925" y="55" width="210" height="210" viewBox="0 0 1024 1024"><defs><clipPath id="lc"><circle cx="449.5" cy="526.2" r="393.1"/><circle cx="672.7" cy="638.3" r="294.1"/></clipPath></defs><circle cx="449.5" cy="526.2" r="393.1" fill="#000"/><circle cx="672.7" cy="638.3" r="244.3" fill="none" stroke="#585F65" stroke-width="99.6"/><path clip-path="url(#lc)" fill="#fff" fill-rule="evenodd" d="M571.0,622.2 L556.0,622.4 L541.0,619.2 L522.7,610.0 L512.0,600.5 L504.8,591.0 L499.8,581.0 L496.6,568.0 L496.6,551.0 L498.8,542.0 L505.8,527.0 L511.6,519.0 L518.7,512.0 L531.0,503.9 L541.0,499.8 L555.0,496.6 L570.0,496.6 L581.0,498.8 L591.0,502.3 L604.0,509.6 L616.4,522.0 L621.2,529.0 L626.2,540.0 L629.4,555.0 L629.4,564.0 L627.2,576.0 L621.2,590.0 L615.4,598.0 L606.0,607.4 L596.0,614.2 L581.0,620.2Z M599.0,845.2 L477.0,845.5 L468.0,843.2 L457.6,837.0 L451.6,825.0 L451.6,808.0 L484.2,712.0 L483.6,710.0 L482.0,709.5 L416.4,710.0 L414.2,723.0 L407.2,747.0 L399.2,763.0 L386.4,781.0 L374.0,794.4 L354.0,810.2 L340.0,818.7 L320.0,828.2 L300.0,835.2 L274.0,841.4 L243.0,845.4 L225.0,845.5 L216.7,842.0 L190.0,820.4 L164.6,796.0 L155.0,785.2 L154.3,781.0 L242.6,533.0 L249.0,530.5 L324.0,530.5 L330.0,532.6 L331.8,537.0 L237.8,800.0 L237.5,804.0 L255.0,804.4 L277.0,798.2 L289.0,792.2 L297.0,786.4 L311.2,771.0 L318.0,758.0 L307.6,749.0 L297.8,734.0 L294.6,721.0 L295.6,708.0 L300.7,695.0 L306.6,687.0 L316.0,678.8 L328.0,672.8 L348.0,668.5 L600.0,668.6 L606.0,671.8 L606.1,678.0 L598.5,689.0 L589.0,698.4 L577.3,707.0 L543.5,803.0 L546.0,804.5 L637.0,804.5 L643.4,807.0 L644.8,811.0 L643.7,815.0 L632.0,830.4 L619.0,839.1Z M877.0,845.2 L687.0,845.4 L674.0,842.2 L661.7,837.0 L652.8,828.0 L648.6,817.0 L647.8,805.0 L655.0,788.7 L664.0,780.8 L681.0,774.6 L701.0,774.6 L724.0,780.8 L744.0,790.8 L766.0,805.1 L770.2,803.0 L774.2,798.0 L780.4,782.0 L781.5,762.0 L779.2,750.0 L773.2,732.0 L769.0,724.1 L766.0,725.5 L738.0,753.4 L734.0,755.2 L705.0,755.4 L699.6,753.0 L698.3,748.0 L701.0,743.5 L753.0,694.0 L744.6,668.0 L744.8,660.0 L749.0,651.7 L804.0,594.6 L809.0,592.6 L817.0,592.4 L818.7,591.0 L822.4,562.0 L823.6,540.0 L825.6,535.0 L829.0,533.3 L833.0,533.9 L836.2,537.0 L851.2,569.0 L858.4,593.0 L863.4,624.0 L862.4,664.0 L858.4,686.0 L853.6,703.0 L862.2,721.0 L870.2,743.0 L873.4,758.0 L873.5,773.0 L869.3,788.0 L859.0,803.6 L901.0,804.6 L906.0,806.6 L907.7,810.0 L905.2,817.0 L889.4,836.0 L882.3,843.0Z"/></svg>
+  </g>
+</svg>
