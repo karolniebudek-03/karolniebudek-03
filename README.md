@@ -5,21 +5,14 @@
   </picture>
 </p>
 
-<h3 align="center">Designing HVAC, low-temperature heating and plumbing systems.<br>Automating engineering workflows and calculations.</h3>
-
----
-
 ### Focus
 
-- Low-temperature heating systems
-- Heat pumps
-- Ventilation and HVAC
-- Domestic cold and hot water
-- Hot water circulation
+- Low-temperature heating and heat pumps
+- Ventilation
+- Domestic water and hot water circulation
 - Sanitary sewage and drainage
 - District heating networks
-- Building energy performance
-- Building energy simulation in OpenStudio
+- Building energy performance and simulation
 - Automation of calculations and CAD drawings
 
 ### Toolkit
@@ -29,6 +22,5 @@
   <img src="https://img.shields.io/badge/OpenStudio-264D71?style=flat-square" alt="OpenStudio">
   <img src="https://img.shields.io/badge/CAD-A9462A?style=flat-square" alt="CAD">
   <img src="https://img.shields.io/badge/Excel-A9462A?style=flat-square&logo=microsoftexcel&logoColor=white" alt="Excel">
-  <img src="https://img.shields.io/badge/Building%20Energy-A9462A?style=flat-square" alt="Building energy">
 </p>
 
