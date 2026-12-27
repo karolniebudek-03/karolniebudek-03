@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="banner-dark.svg">
-    <img src="banner.svg" alt="Karol Niebudek – Environmental & MEP/HVAC Engineer" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="banner-dark.webp">
+    <img src="banner.webp" alt="Karol Niebudek – Environmental & MEP/HVAC Engineer" width="100%">
   </picture>
 </p>
 
