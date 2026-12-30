@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<h3 align="center"><a href="https://bisniebudek.pl">bisniebudek.pl</a></h3>
+<h3 align="center"><a href="https://kastalia.pl">kastalia.pl</a></h3>
 <p align="center">Online calculators for heating, water and ventilation duct sizing (in Polish)</p>
 
 ### Focus
